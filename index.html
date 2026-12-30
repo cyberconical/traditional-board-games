@@ -17,6 +17,7 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.08;letter-spacing:-.015em;text-w
 .txt{text-decoration:underline;text-underline-offset:3px;min-height:44px}.txt:hover,a:hover{text-decoration-thickness:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+<noscript><p style="padding:20px;margin:0;font-size:18px">This preview cannot run the games. Open <a href="https://cyberconical.github.io/traditional-board-games/">the web page</a> in Safari or Chrome instead.</p></noscript>
 
 <style>
 header{display:flex;align-items:center;gap:8px 28px;padding:10px 20px;flex:none}
@@ -1205,11 +1206,14 @@ Play.debug=()=>({E,s,sel,sug,mode,card,done,busy,step,cards,opts,hist,over:E?ove
 }
 </script>
 <script>/* Two phones: a direct link between two browsers, paired by QR codes. No server and no internet.
-   Both phones have to share a network: the same Wi-Fi, or one phone's hotspot. */
-const Net={};
+   Both phones have to share a network: the same Wi-Fi, or one phone's hotspot.
+   The first code is a link to SITE with the pairing data after the #, so the friend's own camera app opens the game.
+   Hosting a copy somewhere else needs no change here: a copy on a website always uses its own address. */
+const Net={},SITE='https://cyberconical.github.io/traditional-board-games/';
 {
 const $=i=>document.getElementById(i),PRE='TBG1';
 let pc=null,dc=null,cam=null,loop=0,role='',step='',up=false,weak=false,heard=0,beat=0,late=0,asked=null,want=null,ver=0,inbox=[],lock=null,err='',code='',hello=false,turn=0;
+const web=/^https?:$/.test(location.protocol),invite=c=>(web?location.href.split(/[?#]/)[0]:SITE)+'#j='+c;let guest=false;
 Net.game=null;Net.up=()=>up;Net.on=id=>Net.game==id;
 
 /* the pairing code: only what the other phone needs, packed small so the QR code stays easy to scan */
@@ -1220,7 +1224,7 @@ function pack(sdp,type){const g=r=>(sdp.match(r)||[])[1]||'',u=g(/a=ice-ufrag:(\
  for(const m of sdp.matchAll(/a=candidate:\S+ 1 udp \d+ (\S+) (\d+) typ host/gi)){const[,a,port]=m;if(seen.has(a+port)||/^(127\.|::1$)/.test(a))continue;seen.add(a+port);const v4=/^[\d.]+$/.test(a),md=/\.local$/.test(a);C.push([v4?0:md?1:2,a,+port])}
  C.sort((a,b)=>a[0]-b[0]);for(const[k,a,port]of C.slice(0,6)){let bytes;if(k==0)bytes=a.split('.').map(Number);else if(k==1){const h=a.slice(0,-6).replace(/-/g,'');if(!/^[0-9a-f]{32}$/i.test(h))continue;bytes=hex(h)}else{if(a.includes('.'))continue;bytes=ip6(a)}out.push(k,...bytes,port>>8,port&255)}
  return PRE+type+b64(out)}
-function unpack(t){const c=String(t).trim();if(!c.startsWith(PRE)||!/^[oa][\w-]+$/.test(c.slice(4)))return null;try{const a=un64(c.slice(5));let i=32;const str=()=>{const n=a[i++],x=String.fromCharCode(...a.slice(i,i+n));i+=n;if(!/^[\w+/=-]+$/.test(x)||x.length!=n)throw 0;return x},u=str(),p=str(),L=[];
+function unpack(t){const c=String(t).trim().replace(/^\S*#j=/,'');if(!c.startsWith(PRE)||!/^[oa][\w-]+$/.test(c.slice(4)))return null;try{const a=un64(c.slice(5));let i=32;const str=()=>{const n=a[i++],x=String.fromCharCode(...a.slice(i,i+n));i+=n;if(!/^[\w+/=-]+$/.test(x)||x.length!=n)throw 0;return x},u=str(),p=str(),L=[];
  while(i<a.length){const k=a[i++],n=k?16:4;if(k>2||i+n+2>a.length)throw 0;const q=a.slice(i,i+n),h=toHex(q);i+=n;L.push([k==0?[...q].join('.'):k==1?h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5.local'):h.match(/.{4}/g).join(':'),a[i]*256+a[i+1]]);i+=2}
  return{type:c[4],cand:L.map(([h,port],j)=>`candidate:${j+1} 1 udp ${2122260223-j*256} ${h} ${port} typ host`),
   sdp:['v=0','o=- 1 2 IN IP4 127.0.0.1','s=-','t=0 0','a=group:BUNDLE 0','a=msid-semantic: WMS','m=application 9 UDP/DTLS/SCTP webrtc-datachannel','c=IN IP4 0.0.0.0',`a=ice-ufrag:${u}`,`a=ice-pwd:${p}`,'a=fingerprint:sha-256 '+toHex(a.slice(0,32)).toUpperCase().match(/../g).join(':'),`a=setup:${c[4]=='o'?'actpass':'active'}`,'a=mid:0','a=sctp-port:5000','a=max-message-size:262144',''].join('\r\n')}}catch{return null}}
@@ -1237,8 +1241,8 @@ async function gotCode(t){const r=unpack(t);if(!r){err='That is not a code from 
    const add=()=>r.cand.forEach(c=>p.addIceCandidate({candidate:c,sdpMid:'0',sdpMLineIndex:0}).catch(()=>{}));add();const k=setInterval(()=>{if(pc!=p||up)return clearInterval(k);add()},4000)}catch{if(n==turn)fail('That code did not work. Start again on both phones.')}}
  else{if(r.type!='a'){err='That is a first code. Your friend should tap “Scan a code” and scan yours.';return paint()}if(!pc||pc.signalingState!='have-local-offer')return;stopScan();step='busy';err='';paint();const p=pc;try{await p.setRemoteDescription({type:'answer',sdp:r.sdp});for(const c of r.cand)p.addIceCandidate({candidate:c,sdpMid:'0',sdpMLineIndex:0}).catch(()=>{});late=setTimeout(()=>{if(pc==p&&!up)fail('The phones could not reach each other.',1)},25000)}catch{if(pc==p)fail('That code did not work. Start again on both phones.')}}}
 Net.code=gotCode;
-function fail(t,how){turn++;drop();stopScan();err=t;step=how?'nolink':'start';paint()}
-function opened(){up=true;clearTimeout(late);stopScan();stopCam();heard=Date.now();clearInterval(beat);beat=setInterval(()=>{if(dc?.readyState!='open')return lost();try{dc.send('{"t":"p"}')}catch{}const q=Date.now()-heard;if(q>45000)return lost();if(q>11000&&!weak){weak=true;bar()}},3000);raw({t:'hi',v:1,id:Net.game,ver});awake();step='';err='';$('net').hidden=true;bar();Play.redraw()}
+function fail(t,how){turn++;drop();stopScan();guest=false;err=t;step=how?'nolink':'start';paint()}
+function opened(){up=true;clearTimeout(late);stopScan();stopCam();heard=Date.now();clearInterval(beat);beat=setInterval(()=>{if(dc?.readyState!='open')return lost();try{dc.send('{"t":"p"}')}catch{}const q=Date.now()-heard;if(q>45000)return lost();if(q>11000&&!weak){weak=true;bar()}},3000);raw({t:'hi',v:1,id:Net.game,ver});awake();step='';err='';guest=false;$('net').hidden=true;bar();Play.redraw()}
 function lost(){if(!dc)return;drop();asked=want=null;bar();Play.redraw();if(!$('net').hidden)paint()}
 const raw=m=>{if(dc?.readyState=='open')try{dc.send(JSON.stringify(m))}catch{}};
 async function awake(){try{lock=await navigator.wakeLock?.request('screen')}catch{}}
@@ -1283,32 +1287,37 @@ async function photo(f){if(!f)return;const u=URL.createObjectURL(f),im=new Image
 
 /* the sheet */
 function qr(t){const q=qrcode(0,'L');q.addData(t,'Byte');q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return`<svg class="qr" viewBox="-4 -4 ${n+8} ${n+8}" role="img" aria-label="Pairing code"><path fill="#fff" d="M-4-4h${n+8}v${n+8}h-${n+8}z"/><path fill="#000" shape-rendering="crispEdges" d="${d}"/></svg>`}
-const other=(show,open)=>`<details class="nd"${open?' open':''}><summary>${show?'Send the code another way':'Camera not working?'}</summary>${show?`<p>Copy it and send it, for example with AirDrop or Quick Share.</p>${btn('ncopy','Copy the code')}`:`<div class="acts"><label class="alt nph">Take a photo of the code<input type="file" accept="image/*" capture="environment" id="nfile"></label></div><p>Or paste the code as text:</p><div class="npa"><input id="ntext" aria-label="Pairing code" autocomplete="off" autocapitalize="off" spellcheck="false">${btn('npaste','Use it')}</div>`}</details>`;
-const TIPS='<ul><li>Check that both phones are on the same Wi-Fi, or that one has joined the other’s hotspot.</li><li>If a hotspot does not work, let the other phone make it.</li><li>Guest, hotel and office Wi-Fi often keeps phones apart. A hotspot gets around that.</li><li>Turn off any VPN, and allow the camera when the browser asks.</li></ul>';
+const other=(show,open)=>`<details class="nd"${open?' open':''}><summary>${show?'Send the code another way':'Camera not working?'}</summary>${show?`<p>Copy it and send it in any chat. ${step=='show'?'Your friend opens the link, then sends you their code back.':'Your friend pastes it under “Camera not working?”.'}</p>${btn('ncopy',step=='show'?'Copy the link':'Copy the code')}`:`<div class="acts"><label class="alt nph">Take a photo of the code<input type="file" accept="image/*" capture="environment" id="nfile"></label></div><p>Or paste the code as text:</p><div class="npa"><input id="ntext" aria-label="Pairing code" autocomplete="off" autocapitalize="off" spellcheck="false">${btn('npaste','Use it')}</div>`}</details>`;
+const TIPS='<ul><li>Check that both phones are on the same Wi-Fi, or that one has joined the other’s hotspot.</li><li>With a hotspot, tap “Show my code” on the phone that makes it. If that does not work, let the other phone make the hotspot.</li><li>Guest, hotel and office Wi-Fi often keeps phones apart. A hotspot gets around that.</li><li>Turn off any VPN, and allow the camera when the browser asks.</li></ul>';
 function paint(){const S=$('nsh'),no=typeof RTCPeerConnection=='undefined';let t='Play on two phones',h='';const E1=`<p id="nerr" role="status">${err}</p>`;
- if(no)h='<p>This viewer cannot link two phones. Open the page in Chrome or Safari instead of a file preview.</p>';
+ if(no)h='<p>This viewer cannot link two phones. Open the game’s web page in Chrome or Safari instead of a file preview.</p>';
  else if(up){t='Connected';h=`<p>Your phone is linked to your friend’s. ${Net.game!=null?`You are playing ${Play.by[Net.game].name}.`:'Open any game and tap “Play with your friend”.'}</p><p>Keep both pages open. If a phone locks for long, the link ends, but the game is kept until you connect again.</p><div class="acts">${btn('nend','Disconnect')}</div>`}
- else if(step=='show'){t='1. Let your friend scan this';h=`<p>On their phone: <b>Two phones</b>, then <b>Scan a code</b>.</p>${qr(code)}<div class="acts">${btn('nscan','Next: scan their code','go')}${btn('nover','Start over','txt')}</div>${other(1)}`}
+ else if(step=='show'){t='1. Let your friend scan this';h=`<p>They scan it with their phone’s <b>normal camera</b> and tap the link. The game opens in their browser, with nothing to install.</p>${qr(invite(code))}<div class="acts">${btn('nscan','Next: scan their code','go')}${btn('nover','Start over','txt')}</div>${other(1)}`}
  else if(step=='scan'){t=role=='join'?'1. Scan your friend’s code':'2. Scan your friend’s code';h=`${cam?'<video id="nv" playsinline muted autoplay></video>':'<p>The camera is not available here, so use a photo or paste the code.</p>'}${E1}<div class="acts">${role=='host'?btn('nshow','Show my code again'):''}${btn('nover','Start over','txt')}</div>${other(0,!cam)}`}
- else if(step=='answer'){t='2. Now let your friend scan this';h=`<p>On their phone: <b>Next: scan their code</b>. The game opens by itself.</p>${qr(code)}<div class="acts">${btn('nover','Start over','txt')}</div>${other(1)}`}
+ else if(step=='answer'){t=guest?'Let your friend scan this':'2. Now let your friend scan this';h=`<p>${guest?'You are almost in. ':''}Your friend taps <b>Next: scan their code</b> on their phone and points it here. Then the game starts by itself.</p>${qr(code)}<div class="acts">${btn('nover','Start over','txt')}</div>${other(1)}`}
  else if(step=='busy')h=`<p><b>${role=='host'?'Connecting':'One moment'}</b></p><p>Keep both phones on this page.</p>`;
  else if(step=='nolink'){t='No connection';h=`${E1}${TIPS}<div class="acts">${btn('nover','Start over','go')}</div>`}
- else h=`<p>No internet, no account. The phones talk to each other directly.</p><ol><li>Put both phones on the <b>same Wi-Fi</b>, or turn on a <b>hotspot</b> on one and join it with the other.</li><li>Open this page on both.</li><li>One phone shows a code and the other scans it. Then swap.</li></ol>${E1}<div class="acts">${btn('nhost','Show my code','go')}${btn('njoin','Scan a code','go')}</div><p class="fine">The browser asks for the camera to read the codes. Nothing is recorded or sent.</p><details class="nd"><summary>If it does not connect</summary>${TIPS}</details>${Net.saved?'<p class="fine">This page is saved on your phone and opens without internet.</p>':''}`;
+ else h=`<p>No app, no account. The phones talk to each other directly.</p><ol><li>Put both phones on the <b>same Wi-Fi</b>, or turn on a <b>hotspot</b> on one and join it with the other.</li><li>Tap <b>Show my code</b>. Your friend scans it with their normal camera, on iPhone or Android.</li><li>Scan the code that appears on their phone.</li></ol>${E1}<div class="acts">${btn('nhost','Show my code','go')}${btn('njoin','Scan a code')}</div><p class="fine">Your friend needs internet the first time, to open the page. The browser asks for the camera to read the codes. Nothing is recorded or sent.</p><details class="nd"><summary>If it does not connect</summary>${TIPS}</details>${Net.saved?'<p class="fine">This page is saved on your phone and opens without internet.</p>':''}`;
  S.innerHTML=`<div class="nt"><h2>${t}</h2><button class="txt" id="nx">Close</button></div>${h}`;if(step=='scan')scan()}
 Net.open=()=>{err='';if(!up&&step!='show'&&step!='answer'&&step!='scan')step='start';$('net').hidden=false;paint();$('nx').focus({preventScroll:true})};
-function close(){stopScan();if(!up){stopCam();turn++;drop();step='start'}$('net').hidden=true;$('nb').focus({preventScroll:true})}
+function close(){stopScan();guest=false;if(!up){stopCam();turn++;drop();step='start'}$('net').hidden=true;$('nb').focus({preventScroll:true})}
 $('nb').onclick=Net.open;$('net').onkeydown=e=>{if(e.key=='Escape'){e.stopPropagation();close()}};
 $('net').onclick=async e=>{const i=e.target.id;
  if(i=='nx'||i=='net')close();
  if(i=='nhost'){role='host';err='';step='busy';paint();const n=++turn;await startCam();if(n!=turn)return stopCam();makeOffer().catch(()=>fail('This browser could not make a code.'))}
  if(i=='njoin'){role='join';err='';step='busy';paint();const n=++turn;await startCam();if(n!=turn)return stopCam();step='scan';paint()}
  if(i=='nscan'){await startCam();err='';step='scan';paint()}if(i=='nshow'){stopScan();err='';step='show';paint()}
- if(i=='nover'){turn++;stopScan();stopCam();drop();err='';step='start';paint()}
+ if(i=='nover'){guest=false;turn++;stopScan();stopCam();drop();err='';step='start';paint()}
  if(i=='nend'){raw({t:'bye'});drop();asked=want=null;step='start';err='';paint();bar();Play.redraw()}
- if(i=='ncopy'){try{await navigator.clipboard.writeText(code);e.target.textContent='Copied'}catch{const x=document.createElement('textarea');x.value=code;e.target.after(x);x.select();try{document.execCommand('copy');x.remove();e.target.textContent='Copied'}catch{}}}
+ if(i=='ncopy'){try{await navigator.clipboard.writeText(step=='show'?invite(code):code);e.target.textContent='Copied'}catch{const x=document.createElement('textarea');x.value=step=='show'?invite(code):code;e.target.after(x);x.select();try{document.execCommand('copy');x.remove();e.target.textContent='Copied'}catch{}}}
  if(i=='npaste')gotCode($('ntext').value)};
 $('net').onchange=e=>{if(e.target.id=='nfile')photo(e.target.files[0])};
 addEventListener('hashchange',()=>setTimeout(bar,0));
+
+/* opened from a friend's code: answer it at once */
+function fromLink(){const m=location.hash.match(/^#j=([\w-]+)$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);if(up)return;role='join';guest=true;err='';$('net').hidden=false;
+ if(unpack(m[1])?.type!='o'){guest=false;err='That link is not complete. Scan your friend’s code again.';step='start';return paint()}gotCode(m[1])}
+addEventListener('hashchange',fromLink);addEventListener('DOMContentLoaded',fromLink);
 
 /* when the page comes from a website, keep a copy so it opens without internet */
 if(location.protocol=='https:'&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{Net.saved=true}).catch(()=>{});
