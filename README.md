@@ -36,12 +36,14 @@ This works on a train or a campsite, without internet, on any mix of iPhone and 
 
 1. Join the same Wi-Fi, or turn on a hotspot on one phone and join it with the other.
 2. On the first phone tap **Two phones**, then **Show my code**. Your friend scans it with the normal camera.
-3. Scan the code that appears on your friend's phone.
+3. Tap **Next: scan their code** and scan the code that appears on your friend's phone.
 4. Open **Dominoes** and tap **Invite**.
 
 ![An invitation on one phone, then both phones in the same game of dominoes](images/two-phones-dominoes.png)
 
-If a page reloads or the Wi-Fi drops for a moment, the phones find each other again and the game goes on.
+If a phone asks about devices on your local network, tap **Allow**. If a page reloads or the Wi-Fi drops for a moment, the phones find each other again and the game goes on.
+
+Does it still not connect? Turn on the **Admin view** on the About page of both phones, try again, then tap **Copy log**. The log shows what the link did. It holds no addresses, codes, names or games, and it stays on your phone until you copy it.
 
 ### 4. See how chess grew up
 
@@ -90,7 +92,7 @@ They come from Asia (127), Europe (74), Africa (49), the Americas (24) and the P
 
 The page is built to be as local and private as possible.
 
-- **On your phone:** your settings, an unfinished two-phone game, a one-time key for finding your friend again, and a copy of the page for offline use. One button on the About page deletes all of it.
+- **On your phone:** your settings, an unfinished two-phone game, a one-time key for finding your friend again, and a copy of the page for offline use. With the Admin view on, also a connection log. One button on the About page deletes all of it.
 - **To your friend's phone:** only your moves and the game itself, sent directly and encrypted. There is no game server.
 - **To the web host:** what any website sees when you open it, such as your internet address.
 

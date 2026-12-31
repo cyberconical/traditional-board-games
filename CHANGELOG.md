@@ -2,6 +2,35 @@
 
 Newest version first.
 
+## Version 4.4 (31 December 2026)
+
+**Fixed: the first scan**
+
+- The page gave up after 25 seconds. If a phone was still asking "Allow devices on your local network?", the first try failed and the second one worked. The page now keeps trying for three minutes and links about a second after you tap Allow.
+- That question now comes up earlier, while the code is on the screen. If the browser holds the link back, the page says so and tells you what to tap.
+- The second code can now be scanned with the normal camera too. Before, only the camera inside the page could read it.
+- If the camera picture stays black or freezes, the page starts the camera again.
+- The screen stays on while you scan.
+
+**Fixed: losing each other**
+
+- If a phone's connections were cut while the page stayed open, for example by a locked screen or a new Wi-Fi address, the phones often never found each other again. Now both phones look for a new way at once, without scanning.
+- A phone that wakes up checks the link right away instead of waiting for silence.
+- If they still cannot find each other, **Scan again** needs one scan instead of two for the next 20 minutes. The game goes on at the same position.
+
+**New**
+
+- **Connection log**, in the Admin view on the About page. It shows step by step what the link did, with a **Copy log** button there and in the two-phone window.
+- The log runs only while the Admin view is on. It holds times, the kind of browser and what the link did. It never holds addresses, codes, names, games or moves. It stays on your phone, forgets lines after a day, and is deleted when you turn the Admin view off.
+
+**Not proven yet**
+
+- These faults were found with two simulated phones on their own network, in Chrome and partly in Safari's engine, not on real iPhones or Android phones. Whether they are the cause on real phones is what the connection log will show.
+
+**Checked**
+
+- All games were opened, learned and played in Safari's engine too, not only in Chrome. No problems.
+
 ## Version 4.3 (31 December 2026)
 
 **New**
