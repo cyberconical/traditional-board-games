@@ -1,94 +1,127 @@
 # Traditional board games
 
-90 traditional and historic board games on a world map, in one HTML file. Pick a game, learn it on the board, then play it against the computer, someone next to you, or a friend on another phone without internet.
+280 traditional and historic board games on a world map, in one HTML file. You can play 274 of them: against the computer, with someone next to you, or on two phones without internet.
 
-There is nothing to install, no account and no tracking, and it works offline. Only the links to Wikipedia and other sources need a connection.
+**[Open the games](https://traditional-board-games.netlify.app/)** · [What changed](CHANGELOG.md)
+
+![Three phone screens: the world map, the list of boards, and the timeline](images/overview.png)
+
+Nothing to install, no account, no ads, no tracking.
 
 Created by [@maru_concepts](https://www.instagram.com/maru_concepts/) with Claude Opus.
 
-## Files
+## Five things to try
 
-- `index.html`: everything, in one file.
-- `sw.js`: a small helper that keeps the page on a phone for offline use. Only needed on a website, next to `index.html`.
+### 1. Learn a 4,500-year-old game in two minutes
 
-## Open it
+Search for **Royal Game of Ur** and tap it. A short lesson starts on the board itself:
 
-**Android and computers:** download `index.html` and open it in Chrome or another modern browser.
+1. **The goal.** Bring all 7 pieces off the board first.
+2. **Which way you go.** Arrows show your path across the board.
+3. **How you move.** You throw the dice and make the move yourself. The dot shows where you can land.
 
-**iPhone and iPad:** iOS only previews downloaded HTML files and does not run the games in them. Use a hosted copy instead (see "Host it yourself"):
+![The first three lesson steps of the Royal Game of Ur](images/learn-ur.png)
 
-1. Open the page in Safari.
-2. Tap Share, then **Add to Home Screen**.
-3. Open it once from the new icon while you are still online. After that it opens without internet.
+Know it already? Tap **Skip**. Want to see a whole game first? Tap **Watch**.
 
-## Play on two phones
+### 2. Trap the tigers, with or without tips
 
-Any mix of iPhone and Android. The phones talk to each other directly, without a server.
+Open **Bagh-Chal** from Nepal and tap **Play**. You place goats, and the computer moves the tigers. Rings and dots show what you can do, and a good move is marked. Tap **Hide tips** when you want to think for yourself. The rules stay the same.
 
-1. Put both phones on the same Wi-Fi, or turn on a hotspot on one and join it with the other. It does not need internet.
-2. Open the page on both and tap **Two phones**.
-3. One phone taps **Show my code**, the other taps **Scan a code**. Then the first phone scans the code that appears on the second.
-4. Open a game and tap **Play with your friend**.
+![Bagh-Chal with tips on the left and without tips on the right](images/tips-bagh-chal.png)
 
-Undo, restart and changing the game ask the other player first. If the link drops, the game is kept on the open page and goes on when you connect again.
+### 3. Play dominoes on two phones
 
-If the phones do not find each other, let the other phone make the hotspot, turn off any VPN, and avoid guest or hotel Wi-Fi.
+This works on a train or a campsite, without internet, on any mix of iPhone and Android. Open the page once on each phone while you are online.
 
-**Why not Bluetooth?** Safari on iPhone gives web pages no access to it, and in other browsers a page can only connect to gadgets, not act as one. Two web pages can therefore not find each other over Bluetooth.
+1. Join the same Wi-Fi, or turn on a hotspot on one phone and join it with the other.
+2. On the first phone tap **Two phones**, then **Show my code**. Your friend scans it with the normal camera.
+3. Scan the code that appears on your friend's phone.
+4. Open **Dominoes** and tap **Invite**.
 
-## What you can do
+![An invitation on one phone, then both phones in the same game of dominoes](images/two-phones-dominoes.png)
 
-- **Explore the map.** Each game sits near the place it is best known from. The map uses the Equal Earth projection, so countries appear at their true relative size.
-- **Find a game for your group.** Filter by number of players, and use "More filters" to narrow the list further.
-- **Learn.** Short lessons cover the goal, the pieces, how to move, and how to take or win. You try each step on the board.
-- **Play.** Choose an easy or a stronger computer opponent, someone beside you, or a friend on another phone.
-- **Pick your side.** Use "You play as" to choose who you start as, such as the tigers or the goats. Your choice is remembered for each game.
-- **Watch.** Let the computer play both sides, and pause or step through the moves.
-- **Use the guide.** It shows which pieces can move, where they can go, which are in danger, and a good move with the reason.
-- **Go full screen.** Crowded boards such as Go can also be zoomed.
-- **Read the history.** Every game page ends with a short history and a link to Wikipedia.
+If a page reloads or the Wi-Fi drops for a moment, the phones find each other again and the game goes on.
+
+### 4. See how chess grew up
+
+Tap **Timeline** and pick **Chess**. Lines show which game grew out of which: Chaturanga from India, then Shatranj in Persia, then Chess in Europe. Dashed lines are likely, not certain.
+
+![The family tree of chess, the same on the map, and the family part of the Shatranj page](images/timeline-chess.png)
+
+Tap **Show on the map**, then **Play**, and watch the games appear around the world:
+
+![The timeline moving on the map](images/timeline.gif)
+
+### 5. Find a game for tonight
+
+Tap a number for your group and use **More filters**.
+
+| You are looking for | Some of what you get |
+| --- | --- |
+| 2 players, 10 minutes or less, no luck | Tapatan, Shisima, Hare and Hounds, Picaria |
+| 3 players | Dominoes, Snakes and Ladders, Yut Nori, Ludo |
+| Something for yourself | Peg Solitaire, Triangle Solitaire, Frogs and Toads |
+| Easy, short and from Africa | Achi, Felli, Yoté, Shisima |
+| A real challenge | Xiangqi, Tori Shōgi, Toguz Korgool, Byzantine Chess |
+
+## On a bigger screen
+
+![Hnefatafl next to the world map in a desktop browser](images/desktop.png)
 
 ## The games
 
-| Family | Games | Examples |
-| --- | ---: | --- |
-| Capture games | 19 | Checkers, Fanorona, Surakarta, Kōnane |
-| Race games | 16 | Royal Game of Ur, Senet, Pachisi, Backgammon |
-| Chess family | 12 | Chess, Xiangqi, Shogi, Janggi |
-| Hunt games | 11 | Bagh-Chal, Fox and Geese, Adugo |
-| Line and blocking games | 11 | Nine Men's Morris, Mu Torere, Shisima |
-| Tile, card and dice games | 7 | Mahjong, Dominoes, Koi-Koi |
-| Mancala games | 6 | Oware, Bao, Toguz Korgool |
-| Crossing and solo games | 4 | Halma, Chinese Checkers, Peg Solitaire |
-| Tafl games | 3 | Hnefatafl, Tablut, Brandubh |
-| Go | 1 | Go |
+| Family | Games | Playable | For example |
+| --- | ---: | ---: | --- |
+| Capture games | 71 | 71 | Checkers, Fanorona, Surakarta, Kōnane |
+| Line and blocking games | 47 | 47 | Nine Men's Morris, Mu Torere, Gomoku |
+| Hunt games | 41 | 41 | Bagh-Chal, Fox and Geese, Adugo |
+| Race games | 37 | 37 | Senet, Pachisi, Backgammon |
+| Mancala games | 31 | 31 | Oware, Bao, Toguz Korgool |
+| Chess family | 27 | 27 | Chess, Xiangqi, Shogi, Janggi |
+| Crossing and solo games | 10 | 10 | Halma, Peg Solitaire |
+| Tile, card and dice games | 7 | 1 | Dominoes |
+| Tafl games | 6 | 6 | Hnefatafl, Tablut, Brandubh |
+| Go | 3 | 3 | Go, Atari Go, Sunjang Baduk |
 
-82 games are playable on screen, and 81 of them on two phones (Peg Solitaire is for one player). The other eight have step-by-step instructions for playing with your own set: Mahjong, Dominoes, Koi-Koi, Dudo, Langur Burja, Kauda, Carrom and Chaturaji.
+They come from Asia (127), Europe (74), Africa (49), the Americas (24) and the Pacific (6). Mahjong, Koi-Koi, Dudo, Langur Burja, Kauda and Carrom are marked "Coming soon". You can already read how they are played.
 
-## Host it yourself
+## Your privacy
 
-There is no build step, so any static host with https works. For GitHub Pages:
+The page is built to be as local and private as possible.
 
-1. Put `index.html` and `sw.js` in the root of the repository.
-2. Go to **Settings**, then **Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, then your main branch and the `/ (root)` folder.
+- **On your phone:** your settings, an unfinished two-phone game, a one-time key for finding your friend again, and a copy of the page for offline use. One button on the About page deletes all of it.
+- **To your friend's phone:** only your moves and the game itself, sent directly and encrypted. There is no game server.
+- **To the web host:** what any website sees when you open it, such as your internet address.
+
+## Run your own copy
+
+There is no build step. Put these two files on any web host with https:
+
+| File | What it does |
+| --- | --- |
+| `index.html` | The whole collection |
+| `sw.js` | Keeps a copy on the phone, so the page opens without internet |
+
+For GitHub Pages, go to **Settings**, then **Pages**, choose **Deploy from a branch**, and pick `main` and `/ (root)`.
+
+You can also download `index.html` and open it in a browser on a computer. iPhones only preview downloaded files, so use the web page there.
 
 ## Good to know
 
-- **Rules vary.** Many of these games have regional versions. This collection uses one version of each and notes some of the common differences.
-- **Some rules are reconstructions.** For ten ancient games the original rules are lost or incomplete, so modern reconstructions are used.
-- **Sources.** The main rules of 88 games were compared with at least one published source. Chess and Reversi were checked by counting the possible opening moves against known totals.
-- **Histories.** The short histories were written for this project with English Wikipedia as the main reference. Three games, Kungser, Kauda and Langur Burja, have no page of their own there, so they link to a related one.
-- **The computer is not an expert.** Its suggestions are sensible, but weakest in large games such as Go, Shogi and Janggi.
-- **Times and difficulty are estimates**, and some map positions are only a rough guide.
-- **Your settings stay with you.** The file saves a few preferences in your browser. When you play on two phones, only the pairing details and the game itself go to the other phone.
+- **Rules vary.** Many games have local versions. This collection uses one version of each and notes common differences.
+- **Sources.** Every game page explains where its rules come from. 147 games follow rules recorded in the [Ludii Games Database](https://ludii.games/). For 43 games the rules were written from general knowledge with a link for further reading, and not compared line by line.
+- **Some rules were filled in.** Old descriptions often leave gaps. The game page says when a game is a modern reconstruction.
+- **Dates are not all of the same kind.** For many games only the year they were first written down is known. The timeline marks these with an open dot, because they are often much older.
+- **The computer is not an expert.** It is weakest in very large games such as Go and Alea Evangelii.
 
 ## Found a mistake?
 
-Open an issue with the name of the game, what the file says, and a source for the correct rule. Corrections from people who grew up with a game are especially welcome.
+Open an issue with the name of the game, what the page says, and a source for the correct rule. Corrections from people who grew up with a game are especially welcome.
 
 ## Credits
 
+- Rules research: Ludii Games Database, Digital Ludeme Project. All texts, boards and code here are our own.
 - Country shapes: [Natural Earth](https://www.naturalearthdata.com/), public domain, by way of [world-atlas](https://github.com/topojson/world-atlas)
 - Map projection: Equal Earth, drawn with [d3-geo](https://github.com/d3/d3-geo)
 - Typeface: Familjen Grotesk, SIL Open Font License 1.1
