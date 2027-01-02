@@ -13,6 +13,8 @@ final class BoardGamesUITests: XCTestCase {
     }
 
     func testAboutShowsVersion() {
+        picture("start")
+        sleep(3)
         picture("map")
         page.buttons["About"].tap()
         XCTAssertTrue(text("Version 4.5, iOS app").waitForExistence(timeout: 10))
@@ -21,9 +23,9 @@ final class BoardGamesUITests: XCTestCase {
 
     func testPlayAgainstTheComputer() {
         page.links["Tapatan"].firstMatch.tap()
-        XCTAssertTrue(page.buttons["Play"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(tab("Play").waitForExistence(timeout: 10))
         picture("lesson")
-        page.buttons["Play"].firstMatch.tap()
+        tab("Play").tap()
         XCTAssertTrue(text("Your turn").waitForExistence(timeout: 10))
         picture("play")
     }
@@ -45,6 +47,9 @@ final class BoardGamesUITests: XCTestCase {
         XCTAssertTrue(admin.waitForExistence(timeout: 10))
         for _ in 0..<12 where !admin.isHittable { app.swipeUp() }
         admin.tap()
+        XCTAssertTrue(page.switches["Admin view: on"].waitForExistence(timeout: 5))
+        // Give the page a moment to save before the app is closed.
+        sleep(3)
         app.terminate()
         app.launch()
         XCTAssertTrue(page.buttons["Two phones"].waitForExistence(timeout: 60))
@@ -77,6 +82,11 @@ final class BoardGamesUITests: XCTestCase {
 
     private func text(_ part: String) -> XCUIElement {
         page.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+    }
+
+    /// A button that can be on or off is not a plain button to the test system, so this looks at the name only.
+    private func tab(_ name: String) -> XCUIElement {
+        page.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND elementType != %d", name, XCUIElement.ElementType.staticText.rawValue)).firstMatch
     }
 
     /// iOS asks about the camera and the local network.
