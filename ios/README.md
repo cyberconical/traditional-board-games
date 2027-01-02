@@ -2,7 +2,7 @@
 
 Version 4.5. The app contains the whole collection, so it works without internet. It needs iOS 17.5 or later.
 
-It has not been built in Xcode yet. The code was checked without a Mac, so the first build is the real test.
+It builds with Xcode 26.6, and GitHub tests it in an iPhone simulator after every change on this branch. It has not been tried on a real iPhone yet.
 
 ## Put it on your iPhone
 
@@ -38,6 +38,7 @@ These parts depend on a real iPhone:
 | `BoardGamesApp.swift` | Starts the app |
 | `Assets.xcassets` | App icon, also for dark and tinted Home Screens |
 | `PrivacyInfo.xcprivacy` | Tells Apple that the app collects nothing |
+| `BoardGamesUITests` | The checks that GitHub runs: About, a game, saved settings, the two-phone code and outside links |
 | `Licences.txt` | Licences of the typeface and the QR code parts |
 
 ## App Store
