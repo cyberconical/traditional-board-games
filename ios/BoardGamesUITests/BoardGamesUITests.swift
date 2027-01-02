@@ -28,6 +28,8 @@ final class BoardGamesUITests: XCTestCase {
 
     private func turnOnAdminView() {
         let off = page.switches["Admin view: off"], on = page.switches["Admin view: on"]
+        // It may still be on from the check before this one.
+        if on.waitForExistence(timeout: 2) { return }
         XCTAssertTrue(off.waitForExistence(timeout: 10))
         for _ in 0..<12 where !off.isHittable { app.swipeUp() }
         sleep(1)
