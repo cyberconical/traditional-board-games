@@ -2,6 +2,22 @@
 
 Newest version first.
 
+## Version 4.5 (2 January 2027)
+
+**New**
+
+- The **version number** is now at the top of the About page. Before, it was hidden in the last line about the makers.
+
+**Corrected on the About page**
+
+- It named only Netlify as the host. The page is also on GitHub Pages, and GitHub is now named for people who open it from there.
+- "No app" is now "nothing to install".
+- The list of saved settings now also names the closed welcome note.
+
+**In preparation**
+
+- An iOS app with the same games. It is not available yet. This page already has the wording the app needs.
+
 ## Version 4.4 (31 December 2026)
 
 **Fixed: the first scan**

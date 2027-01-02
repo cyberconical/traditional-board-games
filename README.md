@@ -94,7 +94,7 @@ The page is built to be as local and private as possible.
 
 - **On your phone:** your settings, an unfinished two-phone game, a one-time key for finding your friend again, and a copy of the page for offline use. With the Admin view on, also a connection log. One button on the About page deletes all of it.
 - **To your friend's phone:** only your moves and the game itself, sent directly and encrypted. There is no game server.
-- **To the web host:** what any website sees when you open it, such as your internet address.
+- **To the web host:** what any website sees when you open it, such as your internet address. That is Netlify, or GitHub if you open the page from GitHub Pages.
 
 ## Run your own copy
 
