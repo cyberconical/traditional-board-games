@@ -8,50 +8,69 @@ final class BoardGamesUITests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        open()
+    }
+
+    private func open() {
         app.launch()
         XCTAssertTrue(page.buttons["About"].waitForExistence(timeout: 60), "The page did not open")
+        // On a slow simulator the page can be read before it is drawn, and a tap is lost then.
+        sleep(4)
+    }
+
+    private func openAbout() {
+        for _ in 0..<3 where !text("Version 4.5, iOS app").exists {
+            page.buttons["About"].tap()
+            if text("Version 4.5, iOS app").waitForExistence(timeout: 5) { return }
+        }
+        XCTAssertTrue(text("Version 4.5, iOS app").exists, "About did not open")
+    }
+
+    private func turnOnAdminView() {
+        let off = page.switches["Admin view: off"], on = page.switches["Admin view: on"]
+        XCTAssertTrue(off.waitForExistence(timeout: 10))
+        for _ in 0..<12 where !off.isHittable { app.swipeUp() }
+        sleep(1)
+        off.tap()
+        XCTAssertTrue(on.waitForExistence(timeout: 5))
     }
 
     func testAboutShowsVersion() {
-        picture("start")
-        sleep(3)
         picture("map")
-        page.buttons["About"].tap()
-        XCTAssertTrue(text("Version 4.5, iOS app").waitForExistence(timeout: 10))
+        openAbout()
         picture("about")
     }
 
     func testPlayAgainstTheComputer() {
         page.links["Tapatan"].firstMatch.tap()
-        XCTAssertTrue(tab("Play").waitForExistence(timeout: 10))
+        XCTAssertTrue(page.switches["Play"].waitForExistence(timeout: 10))
         picture("lesson")
-        tab("Play").tap()
+        page.switches["Play"].tap()
         XCTAssertTrue(text("Your turn").waitForExistence(timeout: 10))
         picture("play")
     }
 
     func testSettingsAreKept() {
-        let skip = page.buttons["Skip"].firstMatch
-        if skip.waitForExistence(timeout: 5) { skip.tap() }
-        sleep(2)
-        app.terminate()
-        app.launch()
-        XCTAssertTrue(page.buttons["About"].waitForExistence(timeout: 60))
-        XCTAssertFalse(page.buttons["Skip"].exists, "The welcome note came back, so nothing was saved")
+        openAbout()
+        turnOnAdminView()
+        // Close and open the app twice. Give the page a moment to save first.
+        for _ in 0..<2 {
+            sleep(3)
+            app.terminate()
+            sleep(2)
+            open()
+            XCTAssertFalse(page.buttons["Skip"].exists, "The welcome note came back, so nothing was saved")
+            openAbout()
+            XCTAssertTrue(page.switches["Admin view: on"].waitForExistence(timeout: 5))
+        }
     }
 
     /// One simulator cannot scan a friend's code, but it can make its own, and the page then tests a direct link to itself.
     func testTwoPhonesCode() {
-        page.buttons["About"].tap()
-        let admin = page.switches.firstMatch
-        XCTAssertTrue(admin.waitForExistence(timeout: 10))
-        for _ in 0..<12 where !admin.isHittable { app.swipeUp() }
-        admin.tap()
-        XCTAssertTrue(page.switches["Admin view: on"].waitForExistence(timeout: 5))
-        // Give the page a moment to save before the app is closed.
-        sleep(3)
-        app.terminate()
-        app.launch()
+        openAbout()
+        turnOnAdminView()
+        for _ in 0..<12 where !page.buttons["Close"].firstMatch.isHittable { app.swipeDown() }
+        page.buttons["Close"].firstMatch.tap()
         XCTAssertTrue(page.buttons["Two phones"].waitForExistence(timeout: 60))
         page.buttons["Two phones"].firstMatch.tap()
         page.buttons["Show my code"].firstMatch.tap()
@@ -60,7 +79,7 @@ final class BoardGamesUITests: XCTestCase {
         sleep(6)
         picture("code")
         page.buttons["Close"].firstMatch.tap()
-        page.buttons["About"].tap()
+        openAbout()
         let fine = text("self test: fine")
         let found = fine.waitForExistence(timeout: 10)
         for _ in 0..<12 where !page.buttons["Copy log"].isHittable { app.swipeUp() }
@@ -69,7 +88,7 @@ final class BoardGamesUITests: XCTestCase {
     }
 
     func testOutsideLinkOpensOnTop() {
-        page.buttons["About"].tap()
+        openAbout()
         let link = page.links["Netlify’s privacy page"].firstMatch
         XCTAssertTrue(link.waitForExistence(timeout: 10))
         for _ in 0..<12 where !link.isHittable { app.swipeUp() }
@@ -82,11 +101,6 @@ final class BoardGamesUITests: XCTestCase {
 
     private func text(_ part: String) -> XCUIElement {
         page.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
-    }
-
-    /// A button that can be on or off is not a plain button to the test system, so this looks at the name only.
-    private func tab(_ name: String) -> XCUIElement {
-        page.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND elementType != %d", name, XCUIElement.ElementType.staticText.rawValue)).firstMatch
     }
 
     /// iOS asks about the camera and the local network.

@@ -29,7 +29,9 @@ jobs:
           xcodebuild test -project BoardGames.xcodeproj -scheme BoardGames -destination "id=$ID" -derivedDataPath /tmp/sim -resultBundlePath /tmp/result.xcresult
       - name: Collect the pictures
         if: always()
-        run: xcrun xcresulttool export attachments --path /tmp/result.xcresult --output-path /tmp/pictures || true
+        run: |
+          xcrun xcresulttool export attachments --path /tmp/result.xcresult --output-path /tmp/pictures || true
+          mkdir -p /tmp/pictures && cp ~/Library/Logs/DiagnosticReports/*BoardGames* /tmp/pictures/ 2>/dev/null || echo 'No crash reports'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
