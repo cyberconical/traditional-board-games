@@ -1,0 +1,38 @@
+# Builds the iOS app on a Mac at GitHub and tries it in a simulator.
+name: iOS app
+on:
+  push:
+    branches: [ios-app]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: The app holds the same page as the website
+        run: cmp index.html ios/BoardGames/index.html
+      - name: Build for a real iPhone, without signing
+        working-directory: ios
+        run: |
+          xcodebuild -version
+          xcodebuild build -project BoardGames.xcodeproj -scheme BoardGames -configuration Release -destination 'generic/platform=iOS' -derivedDataPath /tmp/device CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Try it in a simulator
+        working-directory: ios
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; L=[(tuple(map(int,k.split('iOS-')[1].split('-'))),x['udid'],x['name']) for k,v in d.items() if 'iOS-' in k for x in v if x['name'].startswith('iPhone')]; m=max(L); print(m[1]); print(m[2], m[0], file=sys.stderr)")
+          xcodebuild test -project BoardGames.xcodeproj -scheme BoardGames -destination "id=$ID" -derivedDataPath /tmp/sim -resultBundlePath /tmp/result.xcresult
+      - name: Collect the pictures
+        if: always()
+        run: xcrun xcresulttool export attachments --path /tmp/result.xcresult --output-path /tmp/pictures || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: /tmp/pictures
+          if-no-files-found: ignore
